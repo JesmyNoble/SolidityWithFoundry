@@ -72,8 +72,8 @@ contract DealWithMoneyTest is Test {
 
         console.log(" New address to set as owner:", address(1));
 
-        dealWithMoneyCtrt.setOwner(address(1));
-        assertEq(dealWithMoneyCtrt.owner(), address(1), "Owner is not as expected !!!");
+        dealWithMoneyCtrt.setOwner(payable(address(1)));
+        assertEq(dealWithMoneyCtrt.owner(), payable(address(1)), "Owner is not as expected !!!");
     }
 
     //With Prank.
@@ -81,7 +81,7 @@ contract DealWithMoneyTest is Test {
         vm.expectRevert("YOu are not the owner !!");
         vm.prank(address(1));
 
-        dealWithMoneyCtrt.setOwner(address(2));
+        dealWithMoneyCtrt.setOwner(payable(address(2)));
     }
 
     //normal error verifies the require statement in throwerror() function in DealWithMoney.sol file. It will revert with the message "This function always reverts".
@@ -99,7 +99,7 @@ contract DealWithMoneyTest is Test {
 
     function test_setOwner_Reverts_OnZeroAddress() public {
         vm.expectRevert("New owner cannot be the zero address");
-        dealWithMoneyCtrt.setOwner(address(0));
+        dealWithMoneyCtrt.setOwner(payable(address(0)));
     }
 
     //test event

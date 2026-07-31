@@ -21,10 +21,13 @@ contract CounterTest is Test {
         counter.increment();
         assertEq(counter.number(), 1);
     }
-
+//set no: pf runs as 400 in the foundry.toml file
     function testFuzz_SetNumber(uint256 x) public {
         counter.setNumber(x);
         assertEq(counter.number(), x);
+    }
+    function invariant_totalAmountNotZero() public {
+        assert(counter.totalAmountNotZero() >= 0);
     }
 
     function test_Revert_Decrement() public {

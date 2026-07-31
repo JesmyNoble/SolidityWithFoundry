@@ -1,9 +1,11 @@
+ // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.13;
 
 import {console} from "forge-std/console.sol";
+import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-contract DealWithMoneyContract {
-    address public owner;
+contract DealWithMoneyContract is ReentrancyGuard {
+    address payable public owner;
     mapping(address => uint256) public balances;
     uint256 public totalAmout;
 
@@ -29,11 +31,11 @@ contract DealWithMoneyContract {
         emit Deposit(msg.sender, msg.value);
     }
 
-    function withdraw(uint256 amount) public onlyOwner {
+    function withdraw(uint256 amount) external nonReentrant {
         require(amount <= balances[msg.sender], "Not enough balance");
         balances[msg.sender] -= amount;
         // payable(msg.sender).transfer(amount);
-        (bool send,) = payable(owner).call{value: amount}("");
+        (bool send, ) = owner.call{value: amount}("");
         require(send, "Transfer failed");
         emit Withdraw(msg.sender, owner, amount);
         totalAmout -= amount;
@@ -44,7 +46,7 @@ contract DealWithMoneyContract {
         return totalAmout;
     }
 
-    function setOwner(address newOwner) public onlyOwner {
+    function setOwner(address payable newOwner) public onlyOwner {
         require(newOwner != address(0), "New owner cannot be the zero address");
         owner = newOwner;
     }
