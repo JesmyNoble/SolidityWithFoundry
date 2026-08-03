@@ -1,7 +1,7 @@
 pragma solidity ^0.8.13;
 
 import {Test, console} from "forge-std/Test.sol";
-import {Auction} from "../src/Auction.sol";
+import {Auction} from "../src/Project1_Auction.sol";
 
 contract AuctionTest is Test {
     Auction public auction;

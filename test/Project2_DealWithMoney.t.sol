@@ -3,7 +3,7 @@
 pragma solidity ^0.8.13;
 
 import {Test, console} from "forge-std/Test.sol";
-import {DealWithMoneyContract} from "../src/DealWithMoney.sol";
+import {DealWithMoneyContract} from "../src/Project2_DealWithMoney.sol";
 
 contract DealWithMoneyTest is Test {
     DealWithMoneyContract public dealWithMoneyCtrt;
