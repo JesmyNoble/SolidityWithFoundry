@@ -44,11 +44,12 @@ contract DealWithMoneyTest is Test {
         hoax(address(2), x);
         dealWithMoneyCtrt.deposit{value: x}();
         console.log("Contract balance after deposit:", address(dealWithMoneyCtrt).balance);
-            console.log("Contract address of 2  after deposit:", address(2));
-               console.log("Contract address of this after deposit:", address(dealWithMoneyCtrt));
+        console.log("Contract address of 2  after deposit:", address(2));
+        console.log("Contract address of this after deposit:", address(dealWithMoneyCtrt));
 
         assertEq(dealWithMoneyCtrt.getBalance(), x);
     }
+
     function test_OwnerWithdraw() public {
         dealWithMoneyCtrt.deposit{value: 1 wei}();
         dealWithMoneyCtrt.withdraw(1 wei);

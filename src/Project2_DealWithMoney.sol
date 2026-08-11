@@ -1,4 +1,4 @@
- // SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.13;
 
 import {console} from "forge-std/console.sol";
@@ -35,7 +35,7 @@ contract DealWithMoneyContract is ReentrancyGuard {
         require(amount <= balances[msg.sender], "Not enough balance");
         balances[msg.sender] -= amount;
         // payable(msg.sender).transfer(amount);
-        (bool send, ) = owner.call{value: amount}("");
+        (bool send,) = owner.call{value: amount}("");
         require(send, "Transfer failed");
         emit Withdraw(msg.sender, owner, amount);
         totalAmout -= amount;

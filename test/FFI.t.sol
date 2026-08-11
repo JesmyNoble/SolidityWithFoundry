@@ -2,11 +2,12 @@
 pragma solidity ^0.8.13;
 
 import {Test, console} from "forge-std/Test.sol";
+
 contract FFI is Test {
     function testFFI() public {
         // Prepare the command and arguments for the FFI call
         string[] memory inputs = new string[](2);
-       // inputs[0] = "echo";
+        // inputs[0] = "echo";
         inputs[0] = "cat";
         inputs[1] = "src/TextFiles/FFItext.txt";
 

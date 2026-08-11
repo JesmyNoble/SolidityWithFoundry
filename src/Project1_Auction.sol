@@ -3,6 +3,7 @@ pragma solidity ^0.8.30;
 
 contract Auction {
     address public owner;
+    address public biddingItemOwner;
     string public biddingItem;
     uint256 public bidEndTime;
     bool public isBidEnded;
@@ -14,8 +15,13 @@ contract Auction {
 
     constructor(uint256 _bidTime, string memory _biddingItem) {
         owner = msg.sender;
+        biddingItemOwner = msg.sender;
         biddingItem = _biddingItem;
         bidEndTime = block.timestamp + _bidTime;
+    }
+    modifier onlyOwner() {
+        require(msg.sender == owner, "You are not the owner");
+        _;
     }
 
     function addBidders(address _bidder) external {
@@ -41,9 +47,24 @@ contract Auction {
         isBidEnded = true;
     }
 
-    function winner() external view returns (address, uint256) {
+    function winner() external view onlyOwner returns (address, uint256) {
         require(isBidEnded, "Auction is still in progress!");
         return (higgestBidder, highestBiddamount);
+    }
+
+    function passItemToWinner() external onlyOwner {
+        require(isBidEnded, "Auction is still in progress!");
+        require(higgestBidder != address(0), "No bids were placed");
+        require(address(this).balance >= highestBiddamount, "You are not the highest bidder");
+        biddingItemOwner = higgestBidder;
+    }
+
+    function transferBidAmountToOwner() external onlyOwner {
+        require(isBidEnded, "Auction is still in progress!");
+        require(address(this).balance >= highestBiddamount, "You are not the highest bidder");
+        (bool success,) = owner.call{value: highestBiddamount}("");
+        require(success, "Transfer failed");
+        require(address(this).balance == 0, "Contract balance should be zero after transfer");
     }
 
     function getBidders() external view returns (address[] memory) {
