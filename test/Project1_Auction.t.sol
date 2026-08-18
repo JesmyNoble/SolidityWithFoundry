@@ -39,7 +39,6 @@ contract AuctionTest is Test {
 
     // Check that the highest bidder is returned correctly after the auction ends.
     function test_StartBiddingAndWinnerAfterEndBid() public {
-        
         address bidder1 = address(1);
         uint256 bidAmount1 = 100;
 
