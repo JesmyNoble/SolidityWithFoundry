@@ -1,0 +1,419 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/FFI.t.sol:FFI
+[FAIL: vm.ffi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands] testFFI() (gas: 4799)
+Traces:
+  [4799] FFI::testFFI()
+    ├─ [0] VM::ffi(["cat", "src/TextFiles/FFItext.txt"])
+    │   └─ ← [Revert] vm.ffi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands
+    └─ ← [Revert] vm.ffi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands
+
+Backtrace:
+  at VM.ffi
+  at FFI.testFFI
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 325.32µs (126.81µs CPU time)
+
+Ran 2 tests for test/EventsFortransactions.t.sol:EventsFortransactionsTest
+[PASS] test_EmitDepositEvent() (gas: 35227)
+[PASS] test_TransferMany() (gas: 50691)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.23ms (389.65µs CPU time)
+
+Ran 9 tests for test/Project1_Auction.t.sol:AuctionTest
+[PASS] test_AddBidderAndPlaceBid() (gas: 177791)
+[PASS] test_EndBidCannotBeCalledTwice() (gas: 80590)
+[PASS] test_EndBidRevertsBeforeDeadline() (gas: 32244)
+[PASS] test_PassItemAndTransferBidAmountToOwner() (gas: 305758)
+[PASS] test_PassItemRevertsWithoutBids() (gas: 86229)
+[PASS] test_StartBiddingAndWinnerAfterEndBid() (gas: 230526)
+[PASS] test_StartBiddingLowerAmountReverts() (gas: 199239)
+[PASS] test_StartBiddingZeroAmountReverts() (gas: 105250)
+[PASS] test_WinnerNonOwnerReverts() (gas: 222556)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 2.46ms (2.70ms CPU time)
+
+Ran 12 tests for test/Project2_DealWithMoney.t.sol:DealWithMoneyTest
+[PASS] test_ChangeOwnerByforgedOwnerFail() (gas: 33208)
+[PASS] test_DepositETH() (gas: 88240)
+Logs:
+  Total amount in contract:  1
+
+[PASS] test_DepositETH_Revert() (gas: 29873)
+[PASS] test_EmitDepositrEvent() (gas: 84331)
+[PASS] test_Fuzz_DepositETH(uint256) (runs: 400, μ: 112101, ~: 112101)
+Logs:
+  Depositing amount: 13652
+  Contract balance before deposit: 0
+  Contract balance after deposit: 13652
+  Total amount in contract:  13652
+
+[PASS] test_Fuzz_DepositHoaxETH(uint256) (runs: 400, μ: 110151, ~: 110151)
+Logs:
+  Contract balance after deposit: 3
+  Contract address of 2  after deposit: 0x0000000000000000000000000000000000000002
+  Contract address of this after deposit: 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+  Total amount in contract:  3
+
+[PASS] test_OwnerWithdraw() (gas: 118657)
+Logs:
+  Total amount in contract:  0
+
+[PASS] test_ThrowCustomError() (gas: 8427)
+[PASS] test_ThrowError() (gas: 8755)
+[PASS] test_balanceAfterDeposit() (gas: 89306)
+Logs:
+  Total amount in contract:  1
+  Total amount in contract:  1
+
+[PASS] test_changeOwner() (gas: 50485)
+Logs:
+  Current owner: 0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496
+   New address to set as owner: 0x0000000000000000000000000000000000000001
+
+[PASS] test_setOwner_Reverts_OnZeroAddress() (gas: 32693)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 18.47ms (26.72ms CPU time)
+
+Ran 15 tests for test/ERC20StakeContracts.t.sol:StakeComntractTest
+[PASS] test_ApproverIsTokenHolder() (gas: 95689)
+Logs:
+  MockERC20 balance of contract: 0
+
+[PASS] test_BalanceTrackingForToken() (gas: 144177)
+[PASS] test_MultipleSakesAccumulateBalance() (gas: 296884)
+Logs:
+  Total staked balance: 450000000000000000000
+
+[PASS] test_MultipleUsersStakeIndependently() (gas: 315298)
+[PASS] test_Stake(uint256) (runs: 400, μ: 175866, ~: 175866)
+Logs:
+  Staked amount: 100000000000000000000
+  MockERC20 balance of contract: 100000000000000000000
+  Balance of contract: 79228162514264337593543950335
+
+[PASS] test_StakeReturnsTrue() (gas: 139906)
+[PASS] test_StakeSmallAmount() (gas: 137846)
+[PASS] test_StakeWithInsufficientApprovalFails() (gas: 102851)
+[PASS] test_StakeWithInsufficientBalance() (gas: 102296)
+[PASS] test_StakeWithoutApprovalFails() (gas: 46135)
+[PASS] test_StakeZeroAmountReverts() (gas: 63983)
+[PASS] test_StakingEntireBalance() (gas: 144763)
+[PASS] test_StakingUpdatesContractTokenBalance() (gas: 154310)
+[PASS] test_StakingUpdatesUserTokenBalance() (gas: 151913)
+[PASS] test_StakingWithLargeAmount() (gas: 144242)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 18.76ms (21.26ms CPU time)
+
+Ran 5 tests for test/Counter.t.sol:CounterTest
+[PASS] invariant_totalAmountNotZero() (runs: 400, calls: 200000, reverts: 2054)
+
+╭-----------------+-----------+-------+---------+----------╮
+| Contract        | Selector  | Calls | Reverts | Discards |
++==========================================================+
+| CounterContract | decrement | 66518 | 1543    | 0        |
+|-----------------+-----------+-------+---------+----------|
+| CounterContract | increment | 67057 | 511     | 0        |
+|-----------------+-----------+-------+---------+----------|
+| CounterContract | setNumber | 66425 | 0       | 0        |
+╰-----------------+-----------+-------+---------+----------╯
+
+Logs:
+  Decrementing number to:  0
+  Decrementing number to:  8239135529427613356037681220
+  Decrementing number to:  8239135529427613356037681219
+  Decrementing number to:  99
+  Decrementing number to:  27618581410763575579473184804052396247373324890724712974748160957458790
+  Decrementing number to:  1131626292559
+  Decrementing number to:  115792089237316195423570985008687907853269984665640564039457584007913129639931
+  Decrementing number to:  93768942076559413288374120610562278897895589
+  Decrementing number to:  8006
+  Decrementing number to:  8005
+  Decrementing number to:  319372610928829106202330283493453594
+  Decrementing number to:  319372610928829106202330283493453593
+  Decrementing number to:  319372610928829106202330283493453592
+  Decrementing number to:  319372610928829106202330283493453591
+  Decrementing number to:  319372610928829106202330283493453592
+  Decrementing number to:  319372610928829106202330283493453591
+  Decrementing number to:  319372610928829106202330283493453593
+  Decrementing number to:  319372610928829106202330283493453592
+  Decrementing number to:  42687476615648267415762862820489304460885903445733046
+  Decrementing number to:  4411237022226799661593078333513
+  Decrementing number to:  1
+  Decrementing number to:  200
+  Decrementing number to:  200
+  Decrementing number to:  199
+  Decrementing number to:  198
+  Decrementing number to:  19491651445301844080374688290338892072804863125087551
+  Decrementing number to:  14560955925785172009914126313103520269
+  Decrementing number to:  6858
+  Decrementing number to:  224076549305994807697319888763768433982278072320441141735430664174119
+  Decrementing number to:  224076549305994807697319888763768433982278072320441141735430664174118
+  Decrementing number to:  224076549305994807697319888763768433982278072320441141735430664174118
+  Decrementing number to:  224076549305994807697319888763768433982278072320441141735430664174117
+  Decrementing number to:  224076549305994807697319888763768433982278072320441141735430664174119
+  Decrementing number to:  2
+  Decrementing number to:  2
+  Decrementing number to:  1181587186808866654918844783091025751660313101244420118896808023
+  Decrementing number to:  115792089237316195423570985008687907853269984665640564039457584007913129639931
+  Decrementing number to:  10607213430385848091175045050043860451368153066253554860103316022787693809044
+  Decrementing number to:  3
+  Decrementing number to:  3
+  Decrementing number to:  339069754817415599522327699072
+  Decrementing number to:  339069754817415599522327699071
+  Decrementing number to:  339069754817415599522327699071
+  Decrementing number to:  2952189204217624908271392617250517969558299936501205890075890
+  Decrementing number to:  2952189204217624908271392617250517969558299936501205890075889
+  Decrementing number to:  2952189204217624908271392617250517969558299936501205890075888
+  Decrementing number to:  23834728220255460093692225070997369015702615629423474931200623
+  Decrementing number to:  23834728220255460093692225070997369015702615629423474931200622
+  Decrementing number to:  192956039739527594032251071339608067653620189046770905844261167600001706755
+  Decrementing number to:  30936411614208527999451198377508952121817139730042185108202402689622881599488
+  Decrementing number to:  30936411614208527999451198377508952121817139730042185108202402689622881599487
+  Decrementing number to:  16735538349466663266872998080842780935918
+  Decrementing number to:  206674589753239712247971834362367120458513988033697359973704853
+  Decrementing number to:  8388
+  Decrementing number to:  8387
+  Decrementing number to:  585162085561848544530155117971756820469529885
+  Decrementing number to:  6375
+  Decrementing number to:  7653
+  Decrementing number to:  3519353077
+  Decrementing number to:  4080495871858120929510988534232411045624214507637414438
+  Decrementing number to:  46308022326495007027972728677917914892729792999299745830475596687180801507326
+  Decrementing number to:  1038231457542049737274
+  Decrementing number to:  5631
+  Decrementing number to:  5630
+  Decrementing number to:  5630
+  Decrementing number to:  5629
+  Decrementing number to:  1482976035451054285
+  Decrementing number to:  57723417999539494541780102875313811937746
+  Decrementing number to:  6046
+  Decrementing number to:  92731613303668480093
+  Decrementing number to:  93768942076559413288374120610562278897895590
+  Decrementing number to:  10726253
+  Decrementing number to:  207957082172089950
+  Decrementing number to:  6887
+  Decrementing number to:  6888
+  Decrementing number to:  23621331697768438265813878836070466925769622478129915448866876065483901712433
+  Decrementing number to:  517404200911779373685
+  Decrementing number to:  517404200911779373684
+  Decrementing number to:  1228701126656755030718603670497331
+  Decrementing number to:  93785040518
+  Decrementing number to:  93785040517
+  Decrementing number to:  93785040517
+  Decrementing number to:  93785040517
+  Decrementing number to:  93785040516
+  Decrementing number to:  93785040515
+  Decrementing number to:  8157384279774324074595697045424710511540829215185902438190428963890782116
+  Decrementing number to:  1000000000000000000000001
+  Decrementing number to:  771
+  Decrementing number to:  22054345
+  Decrementing number to:  22054344
+  Decrementing number to:  2525217402478547736251114930625212460133086
+  Decrementing number to:  73415337861741668112496119118
+  Decrementing number to:  6806
+  Decrementing number to:  999999999999999999
+  Decrementing number to:  9
+  Decrementing number to:  8
+  Decrementing number to:  8
+  Decrementing number to:  7
+  Decrementing number to:  7
+  Decrementing number to:  7
+  Decrementing number to:  256741165014248102992619131485293352592474082
+  Decrementing number to:  2871662156811992617858027220507582271133299850991411437174845601899528300966
+  Decrementing number to:  2871662156811992617858027220507582271133299850991411437174845601899528300965
+  Decrementing number to:  6897
+  Decrementing number to:  6897
+  Decrementing number to:  22255545113411434417462332878168976838854321944462204419466333831895639668530
+  Decrementing number to:  22255545113411434417462332878168976838854321944462204419466333831895639668529
+  Decrementing number to:  22255545113411434417462332878168976838854321944462204419466333831895639668529
+  Decrementing number to:  22255545113411434417462332878168976838854321944462204419466333831895639668529
+  Decrementing number to:  22255545113411434417462332878168976838854321944462204419466333831895639668529
+  Decrementing number to:  22255545113411434417462332878168976838854321944462204419466333831895639668530
+  Decrementing number to:  5030196305684874581870434151900631404339784059057371950716797
+  Decrementing number to:  5030196305684874581870434151900631404339784059057371950716796
+  Decrementing number to:  5871387180973526229075941116
+  Decrementing number to:  5871387180973526229075941115
+  Decrementing number to:  6393
+  Decrementing number to:  6393
+  Decrementing number to:  6393
+  Decrementing number to:  58
+  Decrementing number to:  99
+  Decrementing number to:  5483409079937599107
+  Decrementing number to:  5483409079937599106
+  Decrementing number to:  1814039305561914277996088
+  Decrementing number to:  115792089237316195423570985008687907853269984665640564039457584007913129639932
+  Decrementing number to:  115792089237316195423570985008687907853269984665640564039457584007913129639932
+  Decrementing number to:  115792089237316195423570985008687907853269984665640564039457584007913129639932
+  Decrementing number to:  2789617358720217013548288
+  Decrementing number to:  2789617358720217013548287
+  Decrementing number to:  1210258760196903612254
+  Decrementing number to:  1210258760196903612258
+  Decrementing number to:  610
+  Decrementing number to:  609
+  Decrementing number to:  10963613960127607187908225340033678620264043618
+  Decrementing number to:  10963613960127607187908225340033678620264043617
+  Decrementing number to:  10963613960127607187908225340033678620264043616
+  Decrementing number to:  1131626292558
+  Decrementing number to:  1131626292557
+  Decrementing number to:  2030
+  Decrementing number to:  824525358772792470511877055058759925711563542292279310518567763710312708
+  Decrementing number to:  6686
+  Decrementing number to:  6687
+  Decrementing number to:  6686
+  Decrementing number to:  6863673277095864471685321868511416766073865072451585075026798679836457064
+  Decrementing number to:  6863673277095864471685321868511416766073865072451585075026798679836457063
+  Decrementing number to:  6863673277095864471685321868511416766073865072451585075026798679836457062
+  Decrementing number to:  6863673277095864471685321868511416766073865072451585075026798679836457062
+  Decrementing number to:  6863673277095864471685321868511416766073865072451585075026798679836457062
+  Decrementing number to:  6863673277095864471685321868511416766073865072451585075026798679836457061
+
+[PASS] testFuzz_SetNumber(uint256) (runs: 400, μ: 52302, ~: 52629)
+[PASS] test_Decrement() (gas: 93893)
+Logs:
+  Decrementing number to:  4
+  Current number after decrement:  4
+
+[PASS] test_Increment() (gas: 74211)
+[PASS] test_Revert_Decrement() (gas: 38073)
+Logs:
+  Current number:  0
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 3.39s (3.40s CPU time)
+
+╭------------------------------------------+-----------------+-------+--------+-------+---------╮
+| src/Counter.sol:CounterContract Contract |                 |       |        |       |         |
++===============================================================================================+
+| Deployment Cost                          | Deployment Size |       |        |       |         |
+|------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                   300042 |            1168 |       |        |       |         |
+|------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                          |                 |       |        |       |         |
+|------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                            | Min             | Avg   | Median | Max   | # Calls |
+|------------------------------------------+-----------------+-------+--------+-------+---------|
+| decrement                                |            8819 |  8819 |   8819 | 29883 |   41624 |
+|------------------------------------------+-----------------+-------+--------+-------+---------|
+| increment                                |           10516 | 11041 |  10516 | 65780 |   42726 |
+|------------------------------------------+-----------------+-------+--------+-------+---------|
+| number                                   |            2446 |  2446 |   2446 |  2446 |     257 |
+|------------------------------------------+-----------------+-------+--------+-------+---------|
+| setNumber                                |            2614 |  6018 |   5414 | 44090 |   43079 |
+|------------------------------------------+-----------------+-------+--------+-------+---------|
+| totalAmountNotZero                       |            2469 |  2469 |   2469 |  2469 |       1 |
+╰------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭--------------------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| src/EventsFortransactions.sol:EventsFortransactions Contract |                 |       |        |       |         |
++===================================================================================================================+
+| Deployment Cost                                              | Deployment Size |       |        |       |         |
+|--------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                       344462 |            1378 |       |        |       |         |
+|--------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                              |                 |       |        |       |         |
+|--------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                                | Min             | Avg   | Median | Max   | # Calls |
+|--------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| emitDepositEvent                                             |           24252 | 24252 |  24252 | 24252 |       1 |
+|--------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| transferMany                                                 |           30839 | 30839 |  30839 | 30839 |       1 |
+╰--------------------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭-------------------------------------------+-----------------+-------+--------+-------+---------╮
+| src/Project1_Auction.sol:Auction Contract |                 |       |        |       |         |
++================================================================================================+
+| Deployment Cost                           | Deployment Size |       |        |       |         |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                   1323176 |            7043 |       |        |       |         |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                           |                 |       |        |       |         |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                             | Min             | Avg   | Median | Max   | # Calls |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| addBidders                                |           70566 | 70566 |  70566 | 70566 |       6 |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| biddingItemOwner                          |            2553 |  2553 |   2553 |  2553 |       1 |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| endBid                                    |           23727 | 39747 |  45779 | 45779 |       7 |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| getBidders                                |            5442 |  5442 |   5442 |  5442 |       1 |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| passItemToWinner                          |           28068 | 31590 |  31590 | 35113 |       2 |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| startbidding                              |           24445 | 72158 |  90796 | 90796 |       7 |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| transferBidAmountToOwner                  |           35061 | 35061 |  35061 | 35061 |       1 |
+|-------------------------------------------+-----------------+-------+--------+-------+---------|
+| winner                                    |            2665 |  5889 |   5889 |  9113 |       2 |
+╰-------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭---------------------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| src/Project2_DealWithMoney.sol:DealWithMoneyContract Contract |                 |       |        |       |         |
++====================================================================================================================+
+| Deployment Cost                                               | Deployment Size |       |        |       |         |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                        957751 |            4167 |       |        |       |         |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                               |                 |       |        |       |         |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                                 | Min             | Avg   | Median | Max   | # Calls |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| deposit                                                       |           21554 | 67456 |  67547 | 67547 |     511 |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| getBalance                                                    |            8047 |  8047 |   8047 |  8047 |     509 |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| owner                                                         |            2529 |  2529 |   2529 |  2529 |       2 |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| setOwner                                                      |           24126 | 25078 |  24166 | 26943 |       3 |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| throwCustomError                                              |             223 |   223 |    223 |   223 |       1 |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| throwerror                                                    |             443 |   443 |    443 |   443 |       1 |
+|---------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| withdraw                                                      |           39436 | 39436 |  39436 | 39436 |       1 |
+╰---------------------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭---------------------------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| src/StakeContractsOpenZepplin.sol:OpenZepplinStakeContract Contract |                 |       |        |       |         |
++==========================================================================================================================+
+| Deployment Cost                                                     | Deployment Size |       |        |       |         |
+|---------------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                              347882 |            1395 |       |        |       |         |
+|---------------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                                     |                 |       |        |       |         |
+|---------------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                                       | Min             | Avg   | Median | Max   | # Calls |
+|---------------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| s_balances                                                          |            3080 |  3080 |   3080 |  3080 |     516 |
+|---------------------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| stake                                                               |           22461 | 78956 |  80034 | 84834 |     269 |
+╰---------------------------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭---------------------------------------------+-----------------+-------+--------+-------+---------╮
+| test/Mocks/MocksERC20.sol:MocERC20 Contract |                 |       |        |       |         |
++==================================================================================================+
+| Deployment Cost                             | Deployment Size |       |        |       |         |
+|---------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                      939850 |            5500 |       |        |       |         |
+|---------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                             |                 |       |        |       |         |
+|---------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                               | Min             | Avg   | Median | Max   | # Calls |
+|---------------------------------------------+-----------------+-------+--------+-------+---------|
+| allowance                                   |            3223 |  3223 |   3223 |  3223 |       1 |
+|---------------------------------------------+-----------------+-------+--------+-------+---------|
+| approve                                     |           26956 | 46865 |  46940 | 46964 |     267 |
+|---------------------------------------------+-----------------+-------+--------+-------+---------|
+| balanceOf                                   |            2850 |  2850 |   2850 |  2850 |     262 |
+|---------------------------------------------+-----------------+-------+--------+-------+---------|
+| decimals                                    |             338 |   338 |    338 |   338 |     268 |
+|---------------------------------------------+-----------------+-------+--------+-------+---------|
+| transfer                                    |           51973 | 51973 |  51973 | 51973 |       1 |
+╰---------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+
+Ran 6 test suites in 3.47s (3.43s CPU time): 43 tests passed, 1 failed, 0 skipped (44 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/FFI.t.sol:FFI
+[FAIL: vm.ffi: FFI is disabled; add the `--ffi` flag to allow tests to call external commands] testFFI() (gas: 4799)
+
+Encountered a total of 1 failing tests, 43 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
